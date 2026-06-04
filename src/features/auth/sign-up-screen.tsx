@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Field } from '@/components/field';
 
 type Errors = {
   name?: string;
@@ -143,31 +145,5 @@ export function SignUpScreen() {
         </View>
       </ScrollView>
     </SafeAreaView>
-  );
-}
-
-type FieldProps = {
-  label: string;
-  error?: string;
-} & React.ComponentProps<typeof TextInput>;
-
-/**
- * Campo de formulário local desta tela (label + input + erro).
- * Mantido aqui de propósito: quando tivermos mais telas de formulário,
- * combinamos extrair um componente reutilizável pra src/components.
- */
-function Field({ label, error, ...inputProps }: FieldProps) {
-  return (
-    <View className="gap-2">
-      <Text className="text-sm font-medium text-slate-700">{label}</Text>
-      <TextInput
-        className={`rounded-2xl border bg-white px-4 py-3.5 text-base text-slate-900 ${
-          error ? 'border-red-400' : 'border-slate-200'
-        }`}
-        placeholderTextColor="#94a3b8"
-        {...inputProps}
-      />
-      {error && <Text className="text-sm text-red-500">{error}</Text>}
-    </View>
   );
 }
