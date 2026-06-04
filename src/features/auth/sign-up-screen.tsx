@@ -1,3 +1,4 @@
+import { Link, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,11 +21,20 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * em caso de sucesso só mostra um aviso na tela + console.log.
  */
 export function SignUpScreen() {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [success, setSuccess] = useState(false);
+
+  function handleBack() {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/welcome');
+    }
+  }
 
   function handleContinue() {
     const nextErrors: Errors = {};
@@ -56,11 +66,13 @@ export function SignUpScreen() {
         className="flex-1"
         contentContainerClassName="px-6 pb-10"
         keyboardShouldPersistTaps="handled">
-        {/* Voltar — apenas visual por ora */}
+        {/* Voltar */}
         <View className="mt-2 mb-4">
-          <View className="h-10 w-10 items-center justify-center rounded-full bg-slate-100">
+          <Pressable
+            onPress={handleBack}
+            className="h-10 w-10 items-center justify-center rounded-full bg-slate-100">
             <Text className="text-2xl leading-none text-slate-700">←</Text>
-          </View>
+          </Pressable>
         </View>
 
         {/* Título + subtítulo */}
@@ -138,10 +150,12 @@ export function SignUpScreen() {
           </View>
         </View>
 
-        {/* Rodapé — apenas visual por ora */}
+        {/* Rodapé */}
         <View className="mt-8 flex-row justify-center">
           <Text className="text-sm text-slate-500">Already have an account? </Text>
-          <Text className="text-sm font-semibold text-blue-600">Sign in</Text>
+          <Link href="/sign-in" replace className="text-sm font-semibold text-blue-600">
+            Sign in
+          </Link>
         </View>
       </ScrollView>
     </SafeAreaView>

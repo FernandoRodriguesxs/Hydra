@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 /**
@@ -34,16 +35,20 @@ export function WelcomeScreen() {
           </Text>
         </View>
 
-        {/* Botões — apenas visuais (sem ação ainda) */}
+        {/* Botões */}
         <View className="gap-3">
-          <View className="items-center justify-center rounded-2xl bg-blue-600 py-4">
-            <Text className="text-base font-semibold text-white">Create account</Text>
-          </View>
-          <View className="items-center justify-center rounded-2xl py-4">
-            <Text className="text-base font-semibold text-blue-600">
-              I already have an account
-            </Text>
-          </View>
+          <Link href="/sign-up" asChild>
+            <Pressable className="items-center justify-center rounded-2xl bg-blue-600 py-4">
+              <Text className="text-base font-semibold text-white">Create account</Text>
+            </Pressable>
+          </Link>
+          <Link href="/sign-in" asChild>
+            <Pressable className="items-center justify-center rounded-2xl py-4">
+              <Text className="text-base font-semibold text-blue-600">
+                I already have an account
+              </Text>
+            </Pressable>
+          </Link>
         </View>
       </View>
     </SafeAreaView>
